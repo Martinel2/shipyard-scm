@@ -34,6 +34,39 @@ ER 모델은 dbdiagram.io로 작성했으며, Cursor와 Figma MCP를 활용해 �
 
 ![프로젝트와 공급업체, 창고 및 주문 품목을 입력하는 발주 화면](docs/screenshots/order.png)
 
+### 발주 처리 결과
+
+발주를 요청하면 발주서와 품목, 초기 납품 기록을 만들고 창고 재고에 반영합니다. 공급업체가 취급하는 부품인지, 최소 주문 수량을 채웠는지 확인하며, 처리 중 오류가 나면 함께 롤백합니다.
+
+![발주와 납품 기록 생성, 재고 반영 완료](docs/screenshots/order-complete.png)
+
+### 공급업체 검색과 납품 지연 확인
+
+ESG 등급과 지연율 범위를 지정해 공급업체를 찾습니다. 업체별 총 발주 금액과 납품 건수, 지연 건수와 비율을 비교할 수 있습니다.
+
+![공급업체별 ESG 등급과 납품 지연율](docs/screenshots/suppliers.png)
+
+<details>
+<summary>ESG A등급, 지연율 10~50% 검색 결과</summary>
+
+아래는 조건에 해당하는 업체만 조회한 결과입니다.
+
+![조건에 맞는 공급업체 검색 결과](docs/screenshots/supplier-filter.png)
+
+</details>
+
+### 업체별 최근 발주 내역
+
+공급업체의 `조회`를 누르면 최근 발주의 날짜와 상태, 품목 수, 금액, 납품 여부를 확인할 수 있습니다.
+
+![공급업체의 최근 발주와 납품 현황](docs/screenshots/supplier-orders.png)
+
+### 소속과 역할에 따른 조회
+
+조선소 직원은 소속 조선소의 프로젝트를, 공급사 직원은 자기 회사와 연결된 내역을 조회하도록 구성했습니다. 외부 검증자는 탄소배출 정보를 확인하되 발주 금액은 볼 수 없도록 했습니다.
+
+![외부 검증자에게 발주 금액을 가린 대시보드](docs/screenshots/permissions.png)
+
 ## 기술
 
 Java 21, Spring Boot 4.0.0, Spring JDBC / JdbcTemplate, PostgreSQL, Thymeleaf.
