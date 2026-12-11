@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공급업체 리포트</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/supplier.css}">
+</head>
+<body>
+<div class="background-overlay">
+    <div class="top-overlay"></div>
+    <div class="fade-out-top"></div>
+    <div class="fade-out-bottom"></div>
+    <img th:src="@{/images/background-5.png}" class="background-image" alt="배경">
+</div>
+<div style="position: relative; z-index: 100; background-color: #333; overflow: hidden; margin-bottom: 20px; padding: 10px;">
+    <a href="/home"
+       style="float: left; color: white; text-align: center; padding: 14px 16px; text-decoration: none; font-weight: bold;">🏠
+        대시보드</a>
+    <a href="/order" style="float: left; color: white; text-align: center; padding: 14px 16px; text-decoration: none;">📦
+        발주 등록</a>
+    <a href="/suppliers"
+       style="float: left; color: white; text-align: center; padding: 14px 16px; text-decoration: none;">🏭 공급업체 리포트</a>
+</div>
+<div class="main-content">
+    <div class="header-bar header-blue">
+        <h1>공급업체 ESG & 지연 리포트</h1>
+    </div>
+
+    <div class="filter-box">
+        <form action="/suppliers" method="get">
+            <div class="filter-row">
+                <strong>ESG 등급:</strong>
+                <label><input type="checkbox" name="esg" value="A"> A</label>
+                <label><input type="checkbox" name="esg" value="B"> B</label>
+                <label><input type="checkbox" name="esg" value="C"> C</label>
+                <label><input type="checkbox" name="esg" value="D"> D</label>
+            </div>
+            <div class="filter-row">
+                <strong>지연율(%):</strong>
+                <input type="number" name="minRatio" placeholder="최소" step="0.1">
+                <span>~</span>
+                <input type="number" name="maxRatio" placeholder="최대" step="0.1">
+                <button type="submit" class="btn-primary">검색 적용</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>업체명</th>
+                <th>국가</th>
+                <th>ESG</th>
+                <th>총 발주금액</th>
+                <th>납품건수(지연)</th>
+                <th>지연율</th>
+                <th>상세보기</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="s : ${suppliers}">
+                <td th:text="${s.id}"></td>
+                <td th:text="${s.name}"></td>
+                <td th:text="${s.country}"></td>
+                <td th:text="${s.esgGrade}" style="font-weight:bold;"></td>
+                <td th:text="${#numbers.formatInteger(s.totalOrderAmount, 0, 'COMMA')}"></td>
+                <td>
+                    <span th:text="${s.totalDeliveries}"></span>
+                    (<span th:text="${s.lateDeliveries}" style="color:red;"></span>)
+                </td>
+                <td th:text="${#numbers.formatDecimal(s.lateRatio, 1, 1)} + '%'"></td>
+                <td>
+                    <a th:href="@{/suppliers/{id}(id=${s.id})}">조회</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

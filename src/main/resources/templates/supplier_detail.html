@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>업체 상세 정보</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+</head>
+<body>
+<div class="background-overlay">
+    <div class="top-overlay"></div>
+    <div class="fade-out-top"></div>
+    <img th:src="@{/images/background-5.png}" class="background-image" alt="배경">
+</div>
+<div style="position: relative; z-index: 100; background-color: #333; overflow: hidden; margin-bottom: 20px; padding: 10px;">
+    <a href="/home"
+       style="float: left; color: white; text-align: center; padding: 14px 16px; text-decoration: none; font-weight: bold;">🏠
+        대시보드</a>
+    <a href="/order" style="float: left; color: white; text-align: center; padding: 14px 16px; text-decoration: none;">📦
+        발주 등록</a>
+    <a href="/suppliers"
+       style="float: left; color: white; text-align: center; padding: 14px 16px; text-decoration: none;">🏭 공급업체 리포트</a>
+</div>
+<div class="main-content">
+    <div class="header-bar">
+        <h1 th:text="'[' + ${supplierName} + '] 최근 발주 내역'">공급업체 상세</h1>
+    </div>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>발주 ID</th>
+                <th>날짜</th>
+                <th>상태</th>
+                <th>품목 수</th>
+                <th>총 금액</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="ord : ${orders}">
+                <td th:text="${ord.get('id')}"></td>
+                <td th:text="${ord.get('order_date')}"></td>
+                <td th:text="${ord.get('status')}"></td>
+                <td th:text="${ord.get('item_count')}"></td>
+                <td th:text="${#numbers.formatInteger(ord.get('total_price'), 0, 'COMMA')}"></td>
+                <td>
+                    <span th:text="${ord.get('delivery_summary')}"
+                          th:style="${ord.get('has_delay') ? 'color: red; font-weight: bold;' : 'color: green;'}">
+                    </span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div th:if="${#lists.isEmpty(orders)}" class="empty-message">
+            최근 발주 내역이 없습니다.
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+/* 조선소 대시보드 스타일 */
+.supplier-table {
+    background: #f5f7fa;
+    border: 1px solid #d9e5f2;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.supplier-table-header {
+    font-size: 14px;
+    font-weight: 600;
+    color: #405980;
+    margin-bottom: 15px;
+}
+
+.supplier-table-row {
+    font-size: 14px;
+    color: #4d4d59;
+    margin-bottom: 10px;
+}
+
+.carbon-info {
+    font-size: 14px;
+    color: #4d4d59;
+    margin-bottom: 15px;
+}
+
+.total-emission {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a4073;
+    margin-bottom: 15px;
+}
+
+.carbon-intensity {
+    font-size: 14px;
+    font-weight: 500;
+    color: #3380cc;
+}
+

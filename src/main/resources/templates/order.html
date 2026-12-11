@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>발주 등록 시스템</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/order.css}">
+    <script src="/js/order.js"></script>
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        const partList = /*[[${parts}]]*/ [];
+        /*]]>*/
+    </script>
+</head>
+<body>
+    <div class="background-overlay">
+        <div class="top-overlay"></div>
+        <div class="fade-out-top"></div>
+        <img th:src="@{/images/background-2.png}" class="background-image" alt="배경">
+    </div>
+    <div style="position: relative; z-index: 100; background-color: #333; overflow: hidden; margin-bottom: 20px; padding: 10px;">
+        <a href="/home" style="float: left; color: white; text-align: center; padding: 14px 16px; text-decoration: none; font-weight: bold;">🏠 대시보드</a>
+        <a href="/order" style="float: left; color: white; text-align: center; padding: 14px 16px; text-decoration: none;">📦 발주 등록</a>
+        <a href="/suppliers" style="float: left; color: white; text-align: center; padding: 14px 16px; text-decoration: none;">🏭 공급업체 리포트</a>
+    </div>
+    <div class="main-content">
+        <div class="header-bar">
+            <h1>신규 발주 등록</h1>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">기본 정보</h3>
+            <div class="form-group">
+                <label for="projectId">프로젝트:</label>
+                <select id="projectId" class="form-control">
+                    <option value="">프로젝트를 선택하세요</option>
+                    <option th:each="p : ${projects}" th:value="${p.id}" th:text="${p.name}"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="supplierId">공급업체:</label>
+                <select id="supplierId" class="form-control">
+                    <option value="">공급업체를 선택하세요</option>
+                    <option th:each="s : ${suppliers}" th:value="${s.id}" th:text="${s.name}"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="warehouseId">입고 창고</label>
+                <select id="warehouseId" class="form-control">
+                    <option value="">창고를 선택하세요</option>
+                    <option th:each="w : ${warehouses}"
+                            th:value="${w.id}"
+                            th:text="${w.name} + ' (' + ${w.location} + ')'">
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">
+                주문 품목
+                <button onclick="addItem()" class="btn-add">+ 품목 추가</button>
+            </h3>
+            <div id="items">
+                <div class="item">
+                    <label>
+                        <select class="partId">
+                            <option value="">부품 선택</option>
+                            <option th:each="part : ${parts}"
+                                    th:value="${part.id}"
+                                    th:text="|${part.name} [${part.spec}]|">
+                            </option>
+                        </select>
+                    </label>
+                    <span>수량:</span>
+                    <input type="number" class="qty" value="100">
+                    <span>단가:</span>
+                    <input type="number" class="price" value="1000">
+                    <button onclick="removeItem(this)" class="btn-danger">삭제</button>
+                </div>
+            </div>
+        </div>
+
+        <button id="submitBtn" onclick="submitOrder()" class="btn-success">발주 요청 및 입고 처리</button>
+
+        <div id="resultMessage"></div>
+    </div>
+</body>
+</html>

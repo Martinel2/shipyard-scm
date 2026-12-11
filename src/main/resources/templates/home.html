@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>탄소중립 스마트 SCM - 홈</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+<body>
+<div class="background-overlay">
+    <div class="top-overlay"></div>
+    <img th:src="@{/images/background-3.png}" class="background-image" alt="배경">
+</div>
+
+<div style="position: relative; z-index: 100; background-color: #333; overflow: hidden; margin-bottom: 20px; padding: 10px;">
+    <a href="/home" style="float: left; color: white; text-align: center; padding: 14px 16px; text-decoration: none; font-weight: bold;">🏠 대시보드</a>
+    <a href="/order" style="float: left; color: white; text-align: center; padding: 14px 16px; text-decoration: none;">📦 발주 등록</a>
+    <a href="/suppliers" style="float: left; color: white; text-align: center; padding: 14px 16px; text-decoration: none;">🏭 공급업체 리포트</a>
+    <a href="/logout" style="float: right; color: #ff6b6b; text-align: center; padding: 14px 16px; text-decoration: none; font-weight: bold;">🚪 로그아웃</a>
+</div>
+
+<div class="main-content">
+    <h1>탄소중립 스마트 SCM</h1>
+
+    <div class="search-area">
+        <p style="color: #ddd; text-align: center; margin-bottom: 10px;">
+            <span th:text="${session.user.name}">사용자</span>님(<span th:text="${session.user.role}">Role</span>), 접속을 환영합니다.
+        </p>
+
+        <form action="/dashboard" method="get" class="search-form">
+            <div class="search-input-wrapper">
+                <input type="text" name="keyword" list="projectList" placeholder="프로젝트 검색 (선박명 또는 ID)" autocomplete="off" required>
+
+                <datalist id="projectList">
+                    <option th:each="p : ${projectList}" th:value="${p.name}" th:label="'ID: ' + ${p.id}"></option>
+                </datalist>
+            </div>
+            <button type="submit" class="search-button">조회</button>
+        </form>
+
+        <div th:if="${errorMessage}" class="error-message">
+            <span th:text="${errorMessage}"></span>
+        </div>
+    </div>
+</div>
+</body>
+</html>

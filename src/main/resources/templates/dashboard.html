@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>조선소 대시보드</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+<div class="background-overlay">
+    <div class="top-overlay"></div>
+    <div class="fade-out-top"></div>
+    <img th:src="@{/images/background-4.png}" class="background-image" alt="배경">
+</div>
+<div style="position: relative; z-index: 100; background-color: #333; overflow: hidden; margin-bottom: 20px; padding: 10px;">
+    <a href="/home"
+       style="float: left; color: white; text-align: center; padding: 14px 16px; text-decoration: none; font-weight: bold;">🏠
+        대시보드</a>
+    <a href="/order" style="float: left; color: white; text-align: center; padding: 14px 16px; text-decoration: none;">📦
+        발주 등록</a>
+    <a href="/suppliers"
+       style="float: left; color: white; text-align: center; padding: 14px 16px; text-decoration: none;">🏭 공급업체 리포트</a>
+</div>
+<div class="main-content">
+    <div class="header-bar">
+        <h1 th:text="${p.projectName} + ' 대시보드'">조선소 대시보드</h1>
+    </div>
+
+    <div class="two-column">
+        <div class="section">
+            <h3 class="section-title">조선소 정보</h3>
+            <p class="info-text">ID: <span th:text="${p.projectId}"></span></p>
+            <p class="info-text">선박명: <span th:text="${p.projectName}"></span></p>
+            <p class="info-text">선종: <span th:text="${p.shipType}"></span></p>
+            <p class="info-text">상태: <span th:text="${p.status}"></span></p>
+            <p class="info-text">계약일: <span th:text="${p.contractDate}"></span></p>
+            <p class="info-text">인도 예정일: <span th:text="${p.deliveryDueDate}"></span></p>
+        </div>
+
+        <div class="section cost-analysis">
+            <h3 class="section-title">비용 분석</h3>
+            <p class="amount-text">총 발주 금액:
+                <span th:if="${p.totalOrderAmount == -1}" style="color: #888;">
+                    🔒 비공개
+                </span>
+                <span th:if="${p.totalOrderAmount == 0}"
+                      th:text="'0 원'">
+                </span>
+                <span th:if="${p.totalOrderAmount > 0}"
+                      th:text="${#numbers.formatInteger(p.totalOrderAmount, 1, 'COMMA')} + ' 원'">
+                </span>
+            </p>
+            <h4 class="sub-title">상위 3개 공급업체</h4>
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>공급업체명</th>
+                    <th>발주 금액</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="sup : ${p.topSuppliers}">
+                    <td th:text="${sup.get('supplier_name')}"></td>
+
+                    <td th:if="${sup.get('total_amount') == '********'}"
+                        style="text-align: right; padding-right: 20px; color: #888;">
+                        ********
+                    </td>
+
+                    <td th:unless="${sup.get('total_amount') == '********'}"
+                        th:text="${#numbers.formatInteger(sup.get('total_amount'), 3, 'COMMA')} + ' 원'"
+                        style="text-align: right; padding-right: 20px;">
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(p.topSuppliers)}">
+                    <td colspan="2">데이터가 없습니다.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section carbon-emission full-width">
+        <h3 class="section-title">탄소 배출 현황</h3>
+        <p class="carbon-info">운송 배출: <span th:text="${p.transportEmission}"></span> kg</p>
+        <p class="carbon-info">보관 배출: <span th:text="${p.storageEmission}"></span> kg</p>
+        <p class="total-emission">총 배출량: <span th:text="${p.totalEmission}"></span> kg</p>
+        <p class="carbon-intensity">
+            💡 탄소 집약도: <span th:text="${#numbers.formatDecimal(p.carbonIntensity, 1, 2)}"></span> kgCO2e / 백만원
+        </p>
+    </div>
+</div>
+</body>
+</html>
